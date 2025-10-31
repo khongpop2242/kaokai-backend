@@ -98,6 +98,31 @@ app.use(express.json());
 // Stripe webhook ต้องใช้ raw body ที่ content-type: application/json
 app.use('/api/stripe/webhook', bodyParser.raw({ type: 'application/json' }));
 
+// Root route
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Furniture KaoKai Backend API',
+    version: '1.0.0',
+    status: 'running',
+    timestamp: new Date().toISOString(),
+    endpoints: {
+      health: '/api/health',
+      products: '/api/products',
+      categories: '/api/categories',
+      auth: {
+        register: '/api/auth/register',
+        login: '/api/auth/login',
+        me: '/api/auth/me'
+      },
+      cart: '/api/cart (requires auth)',
+      orders: '/api/orders (requires auth)',
+      favorites: '/api/favorites (requires auth)',
+      admin: '/api/admin/* (requires admin)'
+    },
+    documentation: 'See README.md for full API documentation'
+  });
+});
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ 
